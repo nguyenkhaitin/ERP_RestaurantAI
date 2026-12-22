@@ -71,13 +71,13 @@ export function Login({ onLoginSuccess }: LoginProps) {
   return (
     <div className="relative h-screen w-screen overflow-hidden flex items-center justify-center font-sans select-none">
       
-      {/* 🌟 ẢNH NỀN LẤY TỪ THƯ MỤC PUBLIC */}
+      {/* 🌟 ẢNH NỀN DÙNG ĐƯỜNG DẪN TƯƠNG ĐỐI AN TOÀN */}
       <div 
         className="absolute inset-0 w-full h-full bg-cover bg-center filter brightness-90 scale-105"
-        style={{ backgroundImage: "url('/restaurant-background.png')" }}
+        style={{ backgroundImage: `url('./restaurant-background.png')` }}
       ></div>
 
-      {/* Lớp phủ mờ tối giúp làm nổi bật khung đăng nhập ở giữa */}
+      {/* Lớp phủ mờ tối */}
       <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-[2px]"></div>
 
       {/* 🌟 KHUNG ĐĂNG NHẬP CHÍNH */}
@@ -87,8 +87,8 @@ export function Login({ onLoginSuccess }: LoginProps) {
           {/* Header - Màu xanh #1c2a46 */}
           <div className="px-6 py-10 text-center" style={{ backgroundColor: '#1c2a46' }}>
             <div>
-              <div className="text-4xl font-bold text-white mb-1">ROS</div>
-              <div className="text-lg text-white font-semibold">RestaurantOS</div>
+              <div className="text-4xl font-bold text-white mb-1">RAI</div>
+              <div className="text-lg text-white font-semibold">RestaurantAI</div>
               <div className="text-xs text-white mt-1 opacity-90">Hệ thống quản lý nhà hàng</div>
             </div>
           </div>
@@ -166,9 +166,9 @@ export function Login({ onLoginSuccess }: LoginProps) {
           </form>
         </div>
         
-        {/* Footer (Đã chuyển thành màu trắng tinh) */}
+        {/* Footer */}
         <div className="text-center mt-4 text-white text-xs font-medium drop-shadow-md">
-          © 2026 RestaurantOS - Hệ thống quản lý nhà hàng thông minh
+          © 2026 RestaurantAI - Hệ thống quản lý nhà hàng thông minh
         </div>
       </div>
 
