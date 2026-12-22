@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, Bot, User, Loader2, Sparkles } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { API_URL, DEFAULT_HEADERS } from '../../config/api';
 
 interface Message {
   id: string;
@@ -49,11 +50,11 @@ const AIChatDrawer: React.FC = () => {
   const fetchDataFromAPI = async (question: string): Promise<string> => {
     try {
       // Call backend API to get real data from database
-      const response = await fetch('http://127.0.0.1:8000/api/chat/ask', {
+      const response = await fetch(`${API_URL}/chat/ask`, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
-          'ngrok-skip-browser-warning': 'true',
+          ...DEFAULT_HEADERS,
         },
         body: JSON.stringify({ question, branch_id: null }),
       });

@@ -13,13 +13,21 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 from openai import OpenAI
 
+# Load environment variables from .env if python-dotenv is installed
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # ==========================================
 # CONFIGURATION
 # ==========================================
 router = APIRouter(prefix="/api/chat", tags=["AI Chat"])
 
-# OpenAI Client - Truyền API key trực tiếp (chỉ dùng cho test)
-client = OpenAI(api_key="")
+# OpenAI Client - Read API key from environment variable
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
+client = OpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else None
 
 # Database Schema cho AI (System Prompt)
 DATABASE_SCHEMA = """
@@ -99,11 +107,11 @@ def get_db_connection():
     """Tạo kết nối đến PostgreSQL"""
     try:
         conn = psycopg2.connect(
-            host="localhost",
-            database="postgres",
-            user="postgres",
-            password="123",
-            port="5433"
+            host=os.getenv("DB_HOST", "localhost"),
+            database=os.getenv("DB_NAME", "postgres"),
+            user=os.getenv("DB_USER", "postgres"),
+            password=os.getenv("DB_PASSWORD", "123"),
+            port=os.getenv("DB_PORT", "5433"),
         )
         return conn
     except Exception as e:
@@ -198,6 +206,8 @@ Nếu câu hỏi KHÔNG liên quan đến truy vấn dữ liệu, trả về:
     ]
     
     try:
+        if client is None:
+            raise RuntimeError("OPENAI_API_KEY not configured (429 fallback)")
         response = client.chat.completions.create(
             model="gpt-4o-mini",  # Hoặc "gpt-3.5-turbo" nếu muốn tiết kiệm chi phí
             messages=messages,
@@ -309,6 +319,8 @@ Hãy tạo câu trả lời tự nhiên bằng tiếng Việt."""
     ]
     
     try:
+        if client is None:
+            raise RuntimeError("OPENAI_API_KEY not configured (429 fallback)")
         response = client.chat.completions.create(
             model="gpt-4o-mini",
             messages=messages,

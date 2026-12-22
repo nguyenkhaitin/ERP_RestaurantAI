@@ -18,6 +18,7 @@ import {
 // Import Dashboard Components
 import { KPICards, AICameraWidget, LiveTableGrid, ActivityLog } from '../dashboard';
 import type { KPIData, TableData, LogEntry } from '../dashboard';
+import { API_BASE_URL, API_URL, DEFAULT_HEADERS } from '../../config/api';
 
 // ==========================================
 // TYPESCRIPT INTERFACES
@@ -99,19 +100,17 @@ interface FloorOperationsProps {
   activeSubModule?: string;
 }
 
-const API_BASE = 'http://127.0.0.1:8000/api';
+const API_BASE = API_URL;
 
 // ==========================================
 // SUB-MODULE 1: DASHBOARD - Tổng quan (PROFESSIONAL VERSION)
 // Uses imported dashboard components
 // ==========================================
 
-const AI_BACKEND_URL = 'http://localhost:8000';
+const AI_BACKEND_URL = API_BASE_URL;
 
 // Ngrok headers - Required for ngrok free tier
-const NGROK_HEADERS = {
-  'ngrok-skip-browser-warning': 'true'
-};
+const NGROK_HEADERS = DEFAULT_HEADERS;
 
 const FloorDashboard = ({ 
   zones, 

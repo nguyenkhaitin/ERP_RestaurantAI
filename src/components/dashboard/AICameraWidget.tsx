@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Camera, Video, VideoOff, Eye, RefreshCw, Maximize2, Users, Activity } from 'lucide-react';
+import { API_BASE_URL } from '../../config/api';
 
 interface AICameraStatus {
   total_guests: number;
@@ -27,8 +28,8 @@ interface AICameraWidgetProps {
   onGuestCountChange?: (count: number) => void;
 }
 
-export function AICameraWidget({ 
-  backendUrl = 'http://127.0.0.1:8000',
+export function AICameraWidget({
+  backendUrl = API_BASE_URL,
   className = '',
   onGuestCountChange
 }: AICameraWidgetProps) {

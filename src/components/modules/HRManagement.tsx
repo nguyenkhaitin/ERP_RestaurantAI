@@ -5,6 +5,7 @@ import {
   Building2, Loader2, X, Filter
 } from 'lucide-react';
 import { HRDashboard } from './HRDashboard';
+import { API_BASE_URL, DEFAULT_HEADERS } from '../../config/api';
 
 // ==========================================
 // TYPESCRIPT INTERFACES - THEO API CONTRACT
@@ -62,12 +63,10 @@ interface HRManagementProps {
 // ==========================================
 // API CONFIGURATION
 // ==========================================
-const API_BACKEND_URL = 'http://127.0.0.1:8000';
+const API_BACKEND_URL = API_BASE_URL;
 
 // Ngrok headers - Required for ngrok free tier
-const NGROK_HEADERS = {
-  'ngrok-skip-browser-warning': 'true'
-};
+const NGROK_HEADERS = DEFAULT_HEADERS;
 
 // ==========================================
 // MAIN COMPONENT

@@ -1,4 +1,11 @@
 node_modules
-AI_V1/video.mp4
-AI_V1/yolov8l.pt
+build/
+dist/
+.env
+.venv/
+venv/
+.pgdata/
 __pycache__/
+*.pyc
+backend/models/*.mp4
+backend/models/*.pt

@@ -12,6 +12,13 @@ import os
 import math
 import random
 
+# Load environment variables from .env if python-dotenv is installed
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # SQLAlchemy for AI tables (separate from main PostgreSQL)
 try:
     from sqlalchemy import create_engine, Column, Integer, String, DateTime, Float, Date, JSON, func as sql_func
@@ -118,9 +125,15 @@ else:
 # AI CAMERA SIMULATOR - Global State & Config
 # ==========================================
 
-# Paths for AI resources (relative to backend folder)
-AI_VIDEO_PATH = os.path.join(os.path.dirname(__file__), '..', 'AI_V1', 'video.mp4')
-AI_MODEL_PATH = os.path.join(os.path.dirname(__file__), '..', 'AI_V1', 'yolov8m.pt')
+# Paths for AI resources (overridable via environment variables)
+AI_VIDEO_PATH = os.getenv(
+    "AI_VIDEO_PATH",
+    os.path.join(os.path.dirname(__file__), "models", "video.mp4"),
+)
+AI_MODEL_PATH = os.getenv(
+    "AI_MODEL_PATH",
+    os.path.join(os.path.dirname(__file__), "models", "yolov8m.pt"),
+)
 
 # --- PROCESSOR.PY CONFIGURATIONS ---
 # Table polygon coordinates (from processor.py)
@@ -334,24 +347,15 @@ class LoginRequest(BaseModel):
     phone: str
     password: str
 
-# --- Cấu hình CORS (Để React gọi được) ---
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
 # --- Kết nối Database ---
 def get_db_connection():
     try:
         conn = psycopg2.connect(
-            host="localhost",
-            database="postgres", # <--- QUAN TRỌNG: Đã đổi tên DB thành RestaurantAI
-            user="postgres",
-            password="123",        # <--- Password của bạn
-            port="5433"            # <--- Port của bạn
+            host=os.getenv("DB_HOST", "localhost"),
+            database=os.getenv("DB_NAME", "postgres"),
+            user=os.getenv("DB_USER", "postgres"),
+            password=os.getenv("DB_PASSWORD", "123"),
+            port=os.getenv("DB_PORT", "5433"),
         )
         return conn
     except Exception as e:
@@ -4519,6 +4523,6 @@ async def get_dashboard_data():
 # --- Chạy Server ---
 if __name__ == "__main__":
     import uvicorn
-    print("[Server] Running at http://127.0.0.1:8001")
-    print("[Server] Video feed available at http://127.0.0.1:8001/video_feed")
+    print("[Server] Running at http://127.0.0.1:8000")
+    print("[Server] Video feed available at http://127.0.0.1:8000/video_feed")
     uvicorn.run(app, host="127.0.0.1", port=8000)

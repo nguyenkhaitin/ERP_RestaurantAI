@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Phone, Lock, LogIn, AlertCircle, Loader2 } from 'lucide-react';
+import { API_URL } from '../config/api';
 
 interface LoginProps {
   onLoginSuccess: (user: UserInfo) => void;
@@ -34,7 +35,7 @@ export function Login({ onLoginSuccess }: LoginProps) {
     setLoading(true);
     
     try {
-      const response = await fetch('/api/login', {
+      const response = await fetch(`${API_URL}/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
